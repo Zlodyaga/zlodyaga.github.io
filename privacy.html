@@ -18,11 +18,12 @@
     <div class="langs"><a href="index.html">Mount Sheet Sync</a> · <a href="#ru">Русский</a></div>
   </div>
 </header>
-<p class="lead">Effective date: 9 November 2026</p>
+<p class="lead">Effective date: 18 November 2026</p>
 
 <p>Mount Sheet Sync consists of a World of Warcraft addon and a Windows program (“the program”). This policy explains
 what data the program accesses, how it is used, where it is stored and with whom it is shared. In short: your data stays
-on your computer and, only if you choose a Google Sheet, in your own Google Drive; the developer never receives it.</p>
+on your computer and, only if you choose a Google Sheet, in your own Google Drive; the developer never receives it. The only exception is optional anonymous usage statistics,
+sent only if you agree (section 4a).</p>
 
 <p><strong>By default the program does not use Google at all.</strong> A new installation keeps everything in a file on
 your computer and needs no sign-in. A Google Sheet is optional: the parts of this policy about Google user data apply
@@ -63,16 +64,32 @@ only if you choose a Google Sheet in the program's settings and sign in with Goo
 </ul>
 <p>There is no server operated by the developer. Without a Google Sheet the program does not contact Google. With one, it
 communicates with Google's servers (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>sheets.googleapis.com</code>,
-<code>www.googleapis.com</code>) over HTTPS. The program contains no analytics, telemetry or advertising.</p>
+<code>www.googleapis.com</code>) over HTTPS. The program contains no advertising; usage statistics are sent only with your consent (section 4a).</p>
 <p>Once a day the program also asks GitHub (<code>api.github.com</code>) whether a new version has been released, and
 when you choose to update it downloads the release archive from GitHub. These requests carry no Google user data and
 nothing about you beyond what any web request does (your IP address and the program's name and version); you can turn
 the check off in the icon menu (“Check for updates”).</p>
 
 <h2>4. Sharing</h2>
-<p>The developer does not receive, collect or share any of your data. Without a Google Sheet, your game data does not leave your
+<p>The developer does not receive, collect or share any of your game data. Without a Google Sheet, your game data does not leave your
 computer. With one, it goes only to Google, to your own Google account, to provide the features described above. If you share the spreadsheet with someone in Google
 Drive, that is your choice and is governed by Google's terms.</p>
+
+<h2>4a. Anonymous usage statistics (only with your consent)</h2>
+<p>On first start (from version 2.10.2) the program asks whether it may send anonymous usage statistics to the
+developer. If you decline, nothing is sent. If you agree, once a day the program sends one message: the versions of the
+program, the addon and Windows (only “10” or “11”), the language of the program and of the game, where the data is kept
+(on this computer or in a Google Sheet), the number of characters as a range (1, 2–5, 6–10, 11+), whether the Mapzeroth
+addon is installed, how many times that day the addon's window and tabs were opened, waypoints were set and kills were
+marked by hand, and a random installation number.</p>
+<p>The installation number is created on your computer and is not linked to your account or characters; it only shows
+that messages came from the same installation. The message contains no character names, realms, BattleTag, email or
+anything from your list or Google Sheet. We do not store IP addresses.</p>
+<p>The messages are received by the developer's Google Apps Script and written to the developer's Google Sheet; Google, as
+the service provider, processes the request under its own terms. Records are kept for 12 months and then deleted
+automatically. The exact message is shown by “What is sent…” in the icon menu. You can turn the statistics off there at
+any time: the installation number is then erased, and a new one is created if you turn them on again. To delete records
+already sent, contact the developer and give the installation number from “What is sent…”.</p>
 
 <h2>5. Keeping and deleting data</h2>
 <ul>
@@ -102,9 +119,9 @@ saved-variables file on your computer.</p>
 
 <section id="ru" lang="ru">
 <h2>Политика конфиденциальности (по-русски)</h2>
-<p>Дата вступления в силу: 9 ноября 2026 г. Mount Sheet Sync — аддон для World of Warcraft и программа для Windows.
+<p>Дата вступления в силу: 18 ноября 2026 г. Mount Sheet Sync — аддон для World of Warcraft и программа для Windows.
 Коротко: ваши данные остаются на вашем компьютере и, только если вы выберете Google-таблицу, на вашем Google Диске;
-разработчик их не получает.</p>
+разработчик их не получает. Исключение — анонимная статистика, и только с вашего согласия (ниже).</p>
 <p><strong>По умолчанию программа совсем не использует Google.</strong> Новая установка хранит всё в файле на вашем
 компьютере, входить никуда не нужно. Google-таблица необязательна: всё, что сказано ниже о данных Google, относится
 только к случаю, когда вы выбрали её в настройках программы и вошли через Google.</p>
@@ -123,13 +140,27 @@ saved-variables file on your computer.</p>
 в <code>local-data.json</code> (имена и серверы персонажей, убитые боссы, собранные маунты, попытки) и его резервная
 копия; если вы вошли через Google — ключ входа, зашифрованный Windows (DPAPI) для вашей учётной записи. Список «Осталось»
 программа кладёт в папку аддона в игре. Серверов разработчика нет. Без Google-таблицы программа к Google не обращается; с ней — только к
-серверам Google по HTTPS. Аналитики, телеметрии и рекламы нет.</p>
+серверам Google по HTTPS. Рекламы нет; статистика — только с вашего согласия (ниже).</p>
 <p>Раз в день программа спрашивает GitHub (<code>api.github.com</code>), не вышла ли новая версия, а если вы решите
 обновиться — скачивает архив выпуска с GitHub. Данных Google и сведений о вас в этих запросах нет (только то, что есть в
 любом запросе: IP-адрес, название и версия программы). Проверку можно выключить в меню значка («Проверять обновления»).</p>
 <h3>Передача</h3>
-<p>Разработчик ваши данные не получает и никому не передаёт. Без Google-таблицы игровые данные не покидают ваш
+<p>Разработчик ваши игровые данные не получает и никому не передаёт. Без Google-таблицы игровые данные не покидают ваш
 компьютер; с ней они уходят только в ваш аккаунт Google.</p>
+<h3>Анонимная статистика (только с вашего согласия)</h3>
+<p>При первом запуске (с версии 2.10.2) программа спрашивает, можно ли отправлять автору анонимную статистику. Если вы
+отказались, ничего не отправляется. Если согласились, программа раз в сутки отправляет одно сообщение: версии программы,
+аддона и Windows (только «10» или «11»), язык программы и игры, где хранятся данные (на компьютере или в Google-таблице),
+число персонажей вилкой (1, 2–5, 6–10, 11+), установлен ли аддон Mapzeroth, сколько раз за день открывали окно и вкладки
+аддона, ставили метки и отмечали убийства вручную, и случайный номер установки.</p>
+<p>Номер установки создаётся на вашем компьютере и не связан ни с вашим аккаунтом, ни с персонажами; по нему видно только,
+что сообщения пришли от одной и той же установки. В сообщении нет имён персонажей, серверов, BattleTag, почты и ничего из
+вашего списка или Google-таблицы. IP-адрес мы не сохраняем.</p>
+<p>Сообщения принимает скрипт Google Apps Script автора и записывает в Google-таблицу автора; Google как поставщик услуги
+обрабатывает запрос по своим правилам. Записи хранятся 12 месяцев, потом удаляются автоматически. Точный текст
+сообщения показывает пункт «Что отправляется…» в меню значка. Выключить статистику можно там же в любой момент: номер
+установки при этом стирается, а при повторном включении создаётся новый. Чтобы удалить уже отправленные записи, напишите
+автору и назовите номер установки из «Что отправляется…».</p>
 <h3>Удаление</h3>
 <p>«Выйти» в настройках программы удаляет ключ входа и отзывает доступ у Google. Отозвать доступ можно и на
 <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Удаление папки
