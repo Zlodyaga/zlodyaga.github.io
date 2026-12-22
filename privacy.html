@@ -18,12 +18,13 @@
     <div class="langs"><a href="index.html">Mount Sheet Sync</a> · <a href="#ru">Русский</a></div>
   </div>
 </header>
-<p class="lead">Effective date: 18 November 2026</p>
+<p class="lead">Effective date: 23 December 2026</p>
 
 <p>Mount Sheet Sync consists of a World of Warcraft addon and a Windows program (“the program”). This policy explains
 what data the program accesses, how it is used, where it is stored and with whom it is shared. In short: your data stays
-on your computer and, only if you choose a Google Sheet, in your own Google Drive; the developer never receives it. The only exception is optional anonymous usage statistics,
-sent only if you agree (section 4a).</p>
+on your computer and, only if you choose a Google Sheet, in your own Google Drive; the developer never
+receives your list. Everything else that can be sent is off until you turn it on: anonymous usage statistics of the program
+(section 4a), and guild sharing and chat messages of the addon inside the game (section 7).</p>
 
 <p><strong>By default the program does not use Google at all.</strong> A new installation keeps everything in a file on
 your computer and needs no sign-in. A Google Sheet is optional: the parts of this policy about Google user data apply
@@ -62,17 +63,17 @@ only if you choose a Google Sheet in the program's settings and sign in with Goo
   <li><strong>Your game folder:</strong> the addon's own files, including the “Remaining” list the program writes for
     the addon (<code>Interface\AddOns\MountSheetSync\SheetData.lua</code>).</li>
 </ul>
-<p>There is no server operated by the developer. Without a Google Sheet the program does not contact Google. With one, it
-communicates with Google's servers (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>sheets.googleapis.com</code>,
+<p>There is no server operated by the developer. Without a Google Sheet the program does not contact Google, except to send the
+anonymous statistics if you agreed to them (section 4a). With one, it communicates with Google's servers (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>sheets.googleapis.com</code>,
 <code>www.googleapis.com</code>) over HTTPS. The program contains no advertising; usage statistics are sent only with your consent (section 4a).</p>
-<p>Once a day the program also asks GitHub (<code>api.github.com</code>) whether a new version has been released, and
+<p>Shortly after it starts and then once a day the program also asks GitHub (<code>api.github.com</code>) whether a new version has been released, and
 when you choose to update it downloads the release archive from GitHub. These requests carry no Google user data and
 nothing about you beyond what any web request does (your IP address and the program's name and version); you can turn
-the check off in the icon menu (“Check for updates”).</p>
+the check off in the program's settings (“Check for updates”).</p>
 
 <h2>4. Sharing</h2>
-<p>The developer does not receive, collect or share any of your game data. Without a Google Sheet, your game data does not leave your
-computer. With one, it goes only to Google, to your own Google account, to provide the features described above. If you share the spreadsheet with someone in Google
+<p>The developer does not receive, collect or share any of your game data. Without a Google Sheet, the program does not send
+your game data anywhere. With one, it goes only to Google, to your own Google account, to provide the features described above. If you share the spreadsheet with someone in Google
 Drive, that is your choice and is governed by Google's terms.</p>
 
 <h2>4a. Anonymous usage statistics (only with your consent)</h2>
@@ -87,9 +88,10 @@ that messages came from the same installation. The message contains no character
 anything from your list or Google Sheet. We do not store IP addresses.</p>
 <p>The messages are received by the developer's Google Apps Script and written to the developer's Google Sheet; Google, as
 the service provider, processes the request under its own terms. Records are kept for 12 months and then deleted
-automatically. The exact message is shown by “What is sent…” in the icon menu. You can turn the statistics off there at
-any time: the installation number is then erased, and a new one is created if you turn them on again. To delete records
-already sent, contact the developer and give the installation number from “What is sent…”.</p>
+automatically. The exact message is shown by “Maintenance” → “What is sent…” in the icon menu. You can turn the statistics off
+in the settings at any time: the installation number is then erased, and a new one is created if you turn them on again. To delete records already
+sent, contact the developer and give the installation number from “What is sent…”; copy it before you turn the statistics
+off, because after that nobody can tell which records were yours.</p>
 
 <h2>5. Keeping and deleting data</h2>
 <ul>
@@ -97,7 +99,8 @@ already sent, contact the developer and give the installation number from “Wha
     program's access.</li>
   <li>You can also remove access at any time at
     <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-  <li>Deleting the folder <code>%APPDATA%\MountSheetSync</code> removes all local data of the program. The spreadsheet in
+  <li>Deleting the folder <code>%APPDATA%\MountSheetSync</code> removes the local data of the program (if you moved the data
+    to another folder, delete that one too). The addon's own data stays in the game folder. The spreadsheet in
     your Google Drive stays until you delete it.</li>
 </ul>
 
@@ -106,9 +109,35 @@ already sent, contact the developer and give the installation number from “Wha
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
 including the Limited Use requirements.</p>
 
-<h2>7. The addon</h2>
-<p>The World of Warcraft addon does not use the network (WoW addons cannot). It stores its data only in the game's
-saved-variables file on your computer.</p>
+<h2 id="addon">7. The addon</h2>
+<p>The World of Warcraft addon has no access to the internet (WoW addons cannot have it). It stores its data in the game's
+saved-variables file on your computer. It can only pass messages to other players through the game itself, and it does so
+in the cases below. No server of the developer is involved, and the developer does not receive these messages.</p>
+<p><strong>Guild sharing (“Group” → “Guild”).</strong> Off by default. You turn it on for each character and guild
+separately and choose what to share:</p>
+<ul>
+  <li>up to 10 mounts you are farming;</li>
+  <li>up to 10 mounts you are looking for a group for, whether you want a joint run or need help, and how long the search
+    still lasts (two hours at most);</li>
+  <li>that you are happy to help others;</li>
+  <li>mounts that dropped for this character in the last 7 days (which mount and which day) and, if you allow it, the
+    attempt number.</li>
+</ul>
+<p>The addon sends this over the game's guild addon channel, so the game adds the name and realm of the character you are
+playing. Your other characters are not named. It is sent when you turn sharing on, log in or change something, when a
+search ends, when you open or refresh the guild page, and in answer to other members. The addons of guild members who are
+online can receive it, other addons included. This addon keeps what it received in the saved-variables file of each
+member who also turned sharing on: goals and readiness to help until the weekly reset, a search for up to two hours, drops
+for seven days. What has expired is erased the next time the addon goes through its data. The Windows program does not use
+or send any of it.</p>
+<p>To stop, choose “Group” → “Guild” → “Edit” → “Disable and request deletion of my data”: sharing stops, what you
+received is erased, and one last message asks the members who are online to delete your data. A copy on the computer of
+someone who is offline stays until the times above run out. We cannot control what other addons keep.</p>
+<p><strong>Messages about a dropped mount.</strong> Off by default. If you turn them on in the addon's settings, the addon
+writes one line to the group chat, the guild chat or both (each has its own switch) when a mount drops: the mount and, if
+known, the attempt number.</p>
+<p><strong>Finding a group.</strong> When you click a search, a whisper, an invitation or “Create group”, the addon uses
+the game's own functions. A group you list yourself is visible to other players like any other group in the game.</p>
 
 <h2>8. Changes and contact</h2>
 <p>Changes to this policy are published on this page, with a new effective date; the history is public in the
@@ -119,9 +148,10 @@ saved-variables file on your computer.</p>
 
 <section id="ru" lang="ru">
 <h2>Политика конфиденциальности (по-русски)</h2>
-<p>Дата вступления в силу: 18 ноября 2026 г. Mount Sheet Sync — аддон для World of Warcraft и программа для Windows.
+<p>Дата вступления в силу: 23 декабря 2026 г. Mount Sheet Sync — аддон для World of Warcraft и программа для Windows.
 Коротко: ваши данные остаются на вашем компьютере и, только если вы выберете Google-таблицу, на вашем Google Диске;
-разработчик их не получает. Исключение — анонимная статистика, и только с вашего согласия (ниже).</p>
+разработчик ваш список не получает. Всё остальное, что может отправляться, выключено, пока вы это не включите: анонимная
+статистика программы, а также обмен в гильдии и сообщения в чат у аддона внутри игры (всё описано ниже).</p>
 <p><strong>По умолчанию программа совсем не использует Google.</strong> Новая установка хранит всё в файле на вашем
 компьютере, входить никуда не нужно. Google-таблица необязательна: всё, что сказано ниже о данных Google, относится
 только к случаю, когда вы выбрали её в настройках программы и вошли через Google.</p>
@@ -139,14 +169,14 @@ saved-variables file on your computer.</p>
 <code>%APPDATA%\MountSheetSync</code>: настройки, журнал, список отправленного; без Google-таблицы — ваш список маунтов
 в <code>local-data.json</code> (имена и серверы персонажей, убитые боссы, собранные маунты, попытки) и его резервная
 копия; если вы вошли через Google — ключ входа, зашифрованный Windows (DPAPI) для вашей учётной записи. Список «Осталось»
-программа кладёт в папку аддона в игре. Серверов разработчика нет. Без Google-таблицы программа к Google не обращается; с ней — только к
-серверам Google по HTTPS. Рекламы нет; статистика — только с вашего согласия (ниже).</p>
-<p>Раз в день программа спрашивает GitHub (<code>api.github.com</code>), не вышла ли новая версия, а если вы решите
+программа кладёт в папку аддона в игре. Серверов разработчика нет. Без Google-таблицы программа к Google не обращается,
+кроме отправки анонимной статистики, если вы на неё согласились; с таблицей — к серверам Google по HTTPS. Рекламы нет; статистика — только с вашего согласия (ниже).</p>
+<p>Вскоре после запуска и затем раз в день программа спрашивает GitHub (<code>api.github.com</code>), не вышла ли новая версия, а если вы решите
 обновиться — скачивает архив выпуска с GitHub. Данных Google и сведений о вас в этих запросах нет (только то, что есть в
-любом запросе: IP-адрес, название и версия программы). Проверку можно выключить в меню значка («Проверять обновления»).</p>
+любом запросе: IP-адрес, название и версия программы). Проверку можно выключить в настройках программы («Проверять обновления»).</p>
 <h3>Передача</h3>
-<p>Разработчик ваши игровые данные не получает и никому не передаёт. Без Google-таблицы игровые данные не покидают ваш
-компьютер; с ней они уходят только в ваш аккаунт Google.</p>
+<p>Разработчик ваши игровые данные не получает и никому не передаёт. Без Google-таблицы программа никуда не
+отправляет игровые данные; с ней они уходят только в ваш аккаунт Google.</p>
 <h3>Анонимная статистика (только с вашего согласия)</h3>
 <p>При первом запуске (с версии 2.10.2) программа спрашивает, можно ли отправлять автору анонимную статистику. Если вы
 отказались, ничего не отправляется. Если согласились, программа раз в сутки отправляет одно сообщение: версии программы,
@@ -158,13 +188,46 @@ saved-variables file on your computer.</p>
 вашего списка или Google-таблицы. IP-адрес мы не сохраняем.</p>
 <p>Сообщения принимает скрипт Google Apps Script автора и записывает в Google-таблицу автора; Google как поставщик услуги
 обрабатывает запрос по своим правилам. Записи хранятся 12 месяцев, потом удаляются автоматически. Точный текст
-сообщения показывает пункт «Что отправляется…» в меню значка. Выключить статистику можно там же в любой момент: номер
+сообщения показывает «Обслуживание» → «Что отправляется…» в меню значка. Выключить статистику можно в настройках в любой
+момент: номер
 установки при этом стирается, а при повторном включении создаётся новый. Чтобы удалить уже отправленные записи, напишите
-автору и назовите номер установки из «Что отправляется…».</p>
+автору и назовите номер установки из «Что отправляется…»; скопируйте его до выключения статистики, потом уже не узнать,
+какие записи были вашими.</p>
+<h3 id="addon-ru">Аддон и обмен в гильдии</h3>
+<p>У аддона World of Warcraft нет доступа в интернет (его нет ни у каких аддонов WoW). Свои данные он хранит в файле
+сохранений игры на вашем компьютере. Он может только передавать сообщения другим игрокам через саму игру, и делает это в
+случаях ниже. Сервера разработчика в этом нет, разработчик этих сообщений не получает.</p>
+<p><strong>Обмен в гильдии («Группа» → «Гильдия»).</strong> По умолчанию выключен. Вы включаете его отдельно для каждого
+персонажа и гильдии и выбираете, чем делиться:</p>
+<ul>
+  <li>до 10 маунтов, которые вы фармите;</li>
+  <li>до 10 маунтов, на которые вы ищете группу, зачем (пойти вместе или нужна помощь) и сколько ещё продлится
+    поиск (не больше двух часов);</li>
+  <li>тем, что вы готовы помочь другим;</li>
+  <li>маунтами, которые выпали этому персонажу за последние 7 дней (какой и в какой день), и, если вы разрешите, номером
+    попытки.</li>
+</ul>
+<p>Аддон отправляет это через игровой канал аддонов гильдии, поэтому игра добавляет имя и сервер персонажа, за которого вы
+играете. Другие ваши персонажи не называются. Отправка идёт, когда вы включили обмен, вошли в игру или что-то изменили,
+когда закончился поиск, когда вы открыли или обновили страницу гильдии, и в ответ другим участникам. Получить это могут
+аддоны согильдийцев, которые сейчас в сети, в том числе другие аддоны. Наш аддон хранит полученное в файле сохранений у
+тех, кто тоже включил обмен: цели и готовность помочь — до еженедельного сброса, поиск — до двух часов, выпавшие маунты —
+семь дней. Устаревшее стирается, когда аддон в следующий раз проходит по своим данным. Программа для Windows эти данные не
+использует и никуда не отправляет.</p>
+<p>Чтобы прекратить, выберите «Группа» → «Гильдия» → «Изменить» → «Отключить и попросить удалить мои данные»: обмен
+прекратится, полученное вами сотрётся, а участникам в сети уйдёт последнее сообщение с просьбой удалить ваши данные. У тех, кто не в сети,
+копия останется, пока не выйдут сроки выше. За то, что хранят другие аддоны, мы отвечать не можем.</p>
+<p><strong>Сообщения о выпавшем маунте.</strong> По умолчанию выключены. Если включить их в настройках аддона, он напишет
+одну строку в чат группы, гильдии или в оба (у каждого своя галочка), когда маунт выпал: какой и, если известно, с какой
+попытки.</p>
+<p><strong>Поиск группы.</strong> Когда вы нажимаете поиск, шёпот, приглашение или «Создать группу», аддон пользуется
+функциями самой игры. Группу, которую вы создали, видят другие игроки, как и любую группу в игре.</p>
+
 <h3>Удаление</h3>
-<p>«Выйти» в настройках программы удаляет ключ входа и отзывает доступ у Google. Отозвать доступ можно и на
+<p>«Выйти» в настройках программы удаляет ключ входа и просит Google отозвать доступ. Отозвать доступ можно и на
 <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Удаление папки
-<code>%APPDATA%\MountSheetSync</code> стирает все данные программы на компьютере; таблица на Диске остаётся, пока вы
+<code>%APPDATA%\MountSheetSync</code> стирает данные программы на компьютере (если вы перенесли их в
+другую папку, удалите и её); данные аддона остаются в папке игры; таблица на Диске остаётся, пока вы
 её не удалите.</p>
 <p>Использование и передача информации, полученной из API Google, соответствуют
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
