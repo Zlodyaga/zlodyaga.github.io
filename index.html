@@ -32,12 +32,13 @@ Google account needed.</p>
 <h2>What it does</h2>
 <ul>
   <li><strong>All your characters in one table.</strong> Which bosses are still worth a run and who still needs them, with
-    Normal, Heroic and Mythic lockouts apart. Kills are recorded by themselves.</li>
+    Normal, Heroic and Mythic lockouts apart. Kills are recorded automatically.</li>
   <li><strong>Plan.</strong> Say you have 30 minutes: the addon lists which old raids and dungeons to run, travel included.
     Until it has your own run times, the time is an estimate.</li>
   <li><strong>Group.</strong> Achievement mounts, current mythic raids, world bosses and some rares: search the game's
-    premade groups or, if you turn it on, see which guildmates look for the same.</li>
-  <li><strong>Attempts and history.</strong> Which attempt this is and the chance over all of them, what dropped, and how
+    premade groups or, if you turn it on, see which guildmates are looking for the same mounts.</li>
+  <li><strong>Attempts and history.</strong> Which attempt this is, the chance to have seen the mount by now, what
+    dropped, and how
     much time you spent.</li>
   <li><strong>The way there.</strong> Ctrl + click a row and the entrance, the rare or the world boss is marked on the map.</li>
 </ul>
@@ -51,7 +52,7 @@ Google account needed.</p>
 </ol>
 
 <h2 id="program">Windows program (optional)</h2>
-<p>A small tray program for those who want daily copies of their list, the list outside the game or a Google Sheet. The addon does not
+<p>A small tray program for those who want backups of their list, the list outside the game or a Google Sheet. The addon does not
 need it.</p>
 <div class="buttons">
   <a class="button" href="https://github.com/Zlodyaga/mount-sheet-sync/releases/latest/download/MountSheetSync.exe">Download for Windows</a>
@@ -67,14 +68,14 @@ need it.</p>
 </ol>
 <div class="card">
 <h3>On this computer (the default)</h3>
-<p>No Google account and no sign-in. The list is a file in <code>%APPDATA%\MountSheetSync</code>, with copies for the last
-seven days you used it.
+<p>No Google account and no sign-in. The list is a file in <code>%APPDATA%\MountSheetSync</code>, with up to seven daily
+backups.
 You see it in the game and in the tray menu.</p>
 </div>
 <div class="card">
 <h3>In a Google Sheet</h3>
-<p>A spreadsheet in <em>your own</em> Google Drive that you can open in a browser and edit by hand. Only in this mode the
-program signs in with your Google account. It asks for:</p>
+<p>A spreadsheet in <em>your own</em> Google Drive that you can open in a browser and edit by hand. The program signs in with
+your Google account only in this mode. It asks for:</p>
 <ul>
   <li><code>drive.file</code> — access <strong>only to the files the program creates itself</strong>
     (the mount spreadsheet). It cannot see or change any other file on your Google Drive.</li>
@@ -111,7 +112,7 @@ How releases are built and signed: <a href="code-signing.html">code signing poli
     Пока нет ваших замеров, время оценочное.</li>
   <li><strong>«Группа».</strong> Маунты за достижения, текущие эпохальные рейды, мировые боссы и некоторые рары: поиск среди
     групп игры или, если вы это включите, согильдийцы с теми же целями.</li>
-  <li><strong>Попытки и история.</strong> Какая это попытка и какой шанс за все, что выпало и сколько времени ушло.</li>
+  <li><strong>Попытки и история.</strong> Какая это попытка, каков шанс, что маунт уже выпал бы, что выпало и сколько времени ушло.</li>
   <li><strong>Дорога.</strong> Ctrl + щелчок по строке отмечает на карте вход, рара или мирового босса.</li>
 </ul>
 <h3>Как начать</h3>
@@ -122,7 +123,7 @@ How releases are built and signed: <a href="code-signing.html">code signing poli
   <li>Зайдите по разу остальными персонажами, и они появятся в таблице. «?» в углу объясняет открытую вкладку.</li>
 </ol>
 <h3 id="program-ru">Программа для Windows (по желанию)</h3>
-<p>Небольшая программа в трее для тех, кому нужны ежедневные копии списка, список вне игры или таблица Google. Аддону она
+<p>Небольшая программа в трее для тех, кому нужны резервные копии списка, список вне игры или таблица Google. Аддону она
 не нужна.</p>
 <div class="buttons">
   <a class="button" href="https://github.com/Zlodyaga/mount-sheet-sync/releases/latest/download/MountSheetSync.exe">Скачать программу для Windows</a>
@@ -139,8 +140,8 @@ How releases are built and signed: <a href="code-signing.html">code signing poli
 </ol>
 <div class="card">
 <h3>На этом компьютере (по умолчанию)</h3>
-<p>Без аккаунта Google и без входа. Список лежит в файле в папке <code>%APPDATA%\MountSheetSync</code>, с копиями за последние
-семь дней, когда вы ею пользовались. Он виден в игре и в меню значка в трее.</p>
+<p>Без аккаунта Google и без входа. Список лежит в файле в папке <code>%APPDATA%\MountSheetSync</code>, там же до семи
+ежедневных резервных копий. Он виден в игре и в меню значка в трее.</p>
 </div>
 <div class="card">
 <h3>В таблице Google</h3>
