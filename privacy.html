@@ -23,7 +23,7 @@
 <p>Mount Sheet Sync consists of a World of Warcraft addon and a Windows program (“the program”). This policy explains
 what data the program accesses, how it is used, where it is stored and with whom it is shared. In short: your data stays
 on your computer and, only if you choose a Google Sheet, in your own Google Drive; the developer never
-receives your list. These features are off until you turn them on: anonymous usage statistics of the program
+receives your list. These features are off until you turn them on: usage statistics of the program
 (section 4a), and guild sharing and chat messages of the addon inside the game (section 7).</p>
 
 <p><strong>By default the program does not use Google at all.</strong> A new installation keeps everything in a file on
@@ -64,7 +64,7 @@ only if you choose a Google Sheet in the program's settings and sign in with Goo
     the addon (<code>Interface\AddOns\MountSheetSync\SheetData.lua</code>).</li>
 </ul>
 <p>There is no server operated by the developer. Without a Google Sheet the program does not contact Google, except to send the
-anonymous statistics if you agreed to them (section 4a). With one, it communicates with Google's servers (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>sheets.googleapis.com</code>,
+usage statistics if you agreed to them (section 4a). With one, it communicates with Google's servers (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>sheets.googleapis.com</code>,
 <code>www.googleapis.com</code>) over HTTPS. The program contains no advertising; usage statistics are sent only with your consent (section 4a).</p>
 <p>Shortly after it starts and then once a day the program also asks GitHub (<code>api.github.com</code>) whether a new version has been released, and
 when you choose to update it downloads the release archive from GitHub. These requests carry no Google user data and
@@ -76,8 +76,8 @@ the check off in the program's settings (“Check for updates”).</p>
 can share inside the game in section 7. Without a Google Sheet, your list stays on your computer. With one, it goes only to Google, to your own Google account, to provide the features described above. If you share the spreadsheet with someone in Google
 Drive, that is your choice and is governed by Google's terms.</p>
 
-<h2>4a. Anonymous usage statistics (only with your consent)</h2>
-<p>On first start (from version 2.10.2) the program asks whether it may send anonymous usage statistics to the
+<h2>4a. Usage statistics (only with your consent)</h2>
+<p>On first start (from version 2.10.2) the program asks whether it may send usage statistics to the
 developer. If you decline, nothing is sent. If you agree, once a day the program sends one message: the versions of the
 program, the addon and Windows (only “10” or “11”), the language of the program and of the game, where the data is kept
 (on this computer or in a Google Sheet), the number of characters as a range (0, 1, 2–5, 6–10, 11+), whether the Mapzeroth
@@ -152,7 +152,7 @@ the game's own functions. A group you list yourself is visible to other players 
 <p>Дата вступления в силу: 23 декабря 2026 г. Mount Sheet Sync — аддон для World of Warcraft и программа для Windows.
 Коротко: ваши данные остаются на вашем компьютере и, только если вы выберете Google-таблицу, на вашем Google Диске;
 разработчик ваш список не получает. Эти возможности выключены, пока вы их не включите:
-анонимная статистика программы, а также обмен в гильдии и сообщения в чат у аддона внутри игры (всё описано ниже).</p>
+статистика использования программы, а также обмен в гильдии и сообщения в чат у аддона внутри игры (всё описано ниже).</p>
 <p><strong>По умолчанию программа совсем не использует Google.</strong> Новая установка хранит всё в файле на вашем
 компьютере, входить никуда не нужно. Google-таблица необязательна: всё, что сказано ниже о данных Google, относится
 только к случаю, когда вы выбрали её в настройках программы и вошли через Google.</p>
@@ -171,15 +171,15 @@ the game's own functions. A group you list yourself is visible to other players 
 в <code>local-data.json</code> (имена и серверы персонажей, убитые боссы, собранные маунты, попытки) и его резервная
 копия; если вы вошли через Google — ключ входа, зашифрованный Windows (DPAPI) для вашей учётной записи. Список «Осталось»
 программа кладёт в папку аддона в игре. Серверов разработчика нет. Без Google-таблицы программа к Google не обращается,
-кроме отправки анонимной статистики, если вы на неё согласились; с таблицей — к серверам Google по HTTPS. Рекламы нет; статистика — только с вашего согласия (ниже).</p>
+кроме отправки статистики использования, если вы на неё согласились; с таблицей — к серверам Google по HTTPS. Рекламы нет; статистика — только с вашего согласия (ниже).</p>
 <p>Вскоре после запуска и затем раз в день программа спрашивает GitHub (<code>api.github.com</code>), не вышла ли новая версия, а если вы решите
 обновиться — скачивает архив выпуска с GitHub. Данных Google и сведений о вас в этих запросах нет (только то, что есть в
 любом запросе: IP-адрес, название и версия программы). Проверку можно выключить в настройках программы («Проверять обновления»).</p>
 <h3>Передача</h3>
-<p>Разработчик ваш список маунтов не получает. Анонимная статистика и то, чем аддон может делиться в игре, описаны ниже. Без
+<p>Разработчик ваш список маунтов не получает. Статистика использования и то, чем аддон может делиться в игре, описаны ниже. Без
 Google-таблицы список остаётся на вашем компьютере; с ней он уходит только в ваш аккаунт Google.</p>
-<h3>Анонимная статистика (только с вашего согласия)</h3>
-<p>При первом запуске (с версии 2.10.2) программа спрашивает, можно ли отправлять автору анонимную статистику. Если вы
+<h3>Статистика использования (только с вашего согласия)</h3>
+<p>При первом запуске (с версии 2.10.2) программа спрашивает, можно ли отправлять автору статистику использования. Если вы
 отказались, ничего не отправляется. Если согласились, программа раз в сутки отправляет одно сообщение: версии программы,
 аддона и Windows (только «10» или «11»), язык программы и игры, где хранятся данные (на компьютере или в Google-таблице),
 число персонажей вилкой (0, 1, 2–5, 6–10, 11+), установлен ли аддон Mapzeroth, сколько раз за последний полный день с данными открывали окно и вкладки
